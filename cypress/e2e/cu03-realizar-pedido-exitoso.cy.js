@@ -33,7 +33,7 @@ function obtenerCarritoCliente() {
   });
 }
 
-describe("CU-03 Realizar pedido", () => {
+describe("CU-03 Realizar pedido - pruebas exitosas", () => {
   beforeEach(() => {
     cy.clearLocalStorage();
     cy.clearCookies();
@@ -99,27 +99,6 @@ describe("CU-03 Realizar pedido", () => {
     cy.get("#subtotalAmount").should("have.text", "B/.0.00");
     cy.get("#itbmsAmount").should("have.text", "B/.0.00");
     cy.get("#totalAmount").should("have.text", "B/.0.00");
-    cy.get("#checkoutBtn").should("be.disabled");
-    obtenerCarritoCliente().should("have.length", 0);
-  });
-
-  it("CU-03.3 redirige a login cuando se intenta agregar sin sesión activa", () => {
-    cy.visit(`/detalle-boquita.html?id=${productoPedido.id}`);
-    cy.get(".signin-notice").should("contain", "inicia sesión");
-
-    cy.get("#btnAgregarCarrito").click();
-    cy.url().should("include", "login.html");
-    cy.url().should("include", "reason=compra");
-  });
-
-  it("CU-03.4 impide continuar al pago cuando el carrito está vacío", () => {
-    cy.visit("/pantalla-de-carrito.html");
-    cy.url().should("include", "login.html");
-
-    iniciarSesionClienteDemo("/pantalla-de-carrito.html");
-
-    cy.url().should("include", "pantalla-de-carrito.html");
-    cy.get("#emptyCartMessage").should("be.visible");
     cy.get("#checkoutBtn").should("be.disabled");
     obtenerCarritoCliente().should("have.length", 0);
   });

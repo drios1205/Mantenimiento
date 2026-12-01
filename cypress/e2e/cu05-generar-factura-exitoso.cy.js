@@ -42,7 +42,7 @@ function completarPagoYMostrarModal() {
   cy.get('[data-cy="compra-exitosa"]').should("be.visible");
 }
 
-describe("CU-05 Generar factura", () => {
+describe("CU-05 Generar factura - pruebas exitosas", () => {
   beforeEach(() => {
     cy.clearLocalStorage();
     cy.clearCookies();
@@ -116,16 +116,5 @@ describe("CU-05 Generar factura", () => {
       expect(registrosPedido).to.have.length(1);
       expect(registrosPedido[0].total).to.eq(32.1);
     });
-  });
-
-  it("CU-05.3 impide acceder a la facturación sin un pedido confirmado", () => {
-    cy.visit("/boquitas-dulces.html");
-    cy.window().then((win) => {
-      win.sessionStorage.setItem(SESSION_KEY, DEMO_CLIENT_ID);
-    });
-
-    cy.visit("/pago.html");
-    cy.url().should("include", "index.html");
-    cy.get("#vistaFactura").should("not.exist");
   });
 });

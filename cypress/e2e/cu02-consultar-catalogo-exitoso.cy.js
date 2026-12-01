@@ -19,17 +19,7 @@ const productoDulce = {
   descripcion: "Brownies de chocolate de textura suave.",
 };
 
-// Marca un producto como no disponible (simulando acción de admin)
-function marcarNoDisponible(id) {
-  cy.window().then((win) => {
-    const raw = win.localStorage.getItem(DB_KEY);
-    const db = raw ? JSON.parse(raw) : { usuarios: [], registros: [], carritos: {} };
-    db.noDisponibles = [id];
-    win.localStorage.setItem(DB_KEY, JSON.stringify(db));
-  });
-}
-
-describe("CU-02 Consultar catálogo", () => {
+describe("CU-02 Consultar catálogo - pruebas exitosas", () => {
   beforeEach(() => {
     cy.clearLocalStorage(); // empezar con disponibilidad por defecto
   });
@@ -88,27 +78,5 @@ describe("CU-02 Consultar catálogo", () => {
     cy.url().should("include", "boquitas-dulces.html");
     cy.get('.cakes-grid[data-catalogo="Boquitas Dulces"] .cake-card')
       .should("have.length", 4);
-  });
-
-  // CU-02.4: identificador inválido o inexistente 
-  ["9999", "abc", ""].forEach((idInvalido) => {
-    it(`CU-02.4 redirige a boquitas-dulces.html con id="${idInvalido}"`, () => {
-      cy.visit(`/detalle-boquita.html?id=${idInvalido}`);
-      cy.url().should("include", "boquitas-dulces.html");
-    });
-  });
-
-  it("CU-02.5 deshabilita el enlace y muestra etiqueta cuando un producto no está disponible", () => {
-    cy.visit("/boquitas-dulces.html");
-    marcarNoDisponible(productoDulce.id);
-    cy.reload();
-
-    cy.contains(".cake-card", productoDulce.nombre)
-      .should("have.class", "is-unavailable")
-      .within(() => {
-        cy.get(".unavailable-pill").should("contain", "No disponible");
-        cy.get("a.catalog-product-link").should("not.exist");
-        cy.get('[aria-disabled="true"]').should("exist");
-      });
   });
 });

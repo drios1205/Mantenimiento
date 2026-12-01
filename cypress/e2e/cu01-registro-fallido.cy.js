@@ -30,27 +30,10 @@ function cuentaExiste(usuario) {
   });
 }
 
-describe("CU-01 Registrar cliente", () => {
+describe("CU-01 Registrar cliente - pruebas fallidas (el registro se rechaza)", () => {
   beforeEach(() => {
     cy.clearLocalStorage(); // empezar sin cuentas guardadas
     cy.visit("/registro.html");
-  });
-
-  it("CU-01.1 registra un cliente con datos válidos", () => {
-    llenarFormulario(valido);
-    enviar();
-    cy.url().should("include", "login.html?registro=ok");
-    cy.contains("Cuenta creada. Ya puedes iniciar sesión.").should("be.visible");
-    cuentaExiste(valido.usuario).should("eq", true);
-  });
-
-  it("CU-01.1b no guarda la contraseña en texto plano", () => {
-    llenarFormulario(valido);
-    enviar();
-    cy.url().should("include", "login.html"); // esperar a que termine el registro
-    cy.window().then((win) => {
-      expect(win.localStorage.getItem(DB_KEY)).to.not.include(valido.contrasena);
-    });
   });
 
   // CU-01.2: un campo vacío a la vez (lo frena el atributo required del navegador)
@@ -99,10 +82,5 @@ describe("CU-01 Registrar cliente", () => {
       cy.get(".app-message.app-error").should("contain", "ya está registrado");
       cuentaExiste(valido.usuario).should("eq", false);
     });
-  });
-
-  it("CU-01.5 el enlace Iniciar sesión abre el acceso", () => {
-    cy.contains("#registroForm a", "Iniciar sesión").click();
-    cy.url().should("include", "login.html");
   });
 });
